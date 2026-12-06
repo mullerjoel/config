@@ -8,8 +8,8 @@ if [ "$OS" = "Darwin" ]; then
     brew update
     brew upgrade
     printf "\nInstalling brew packages\n"
-    brew bundle install --file "$HOME/config/packages/Brewfile"
-    brew bundle cleanup --file "$HOME/config/packages/Brewfile"
+    brew bundle install --file "$HOME/config/brew/Brewfile"
+    brew bundle cleanup --file "$HOME/config/brew/Brewfile"
 elif [ "$OS" = "Linux" ]; then
     printf "This is Linux\n\n"
     printf "Updating package lists and upgrading existing packages...\n"
@@ -23,7 +23,12 @@ fi
 
 printf "\nLinking Dotfiles\n"
 
-stow -v -d "$HOME/config" -t "$HOME" dotfiles
-stow -v -d "$HOME/config" -t "$HOME" gitconfig
+STOW_DIR="$HOME/config"
+TARGET_DIR="$HOME"
+PACKAGES="git aerospace cheatsheet ghostty k9s nvim sheldon starship tmux vim zsh"
+
+for package in $PACKAGES; do
+    stow -v -d "$HOME/config" -t "$HOME" "$package"
+done
 
 printf "\nDone.\n"
