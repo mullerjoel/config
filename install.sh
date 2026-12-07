@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -euo pipefail
+
 OS="$(uname)"
 
 if [ "$OS" = "Darwin" ]; then
@@ -13,10 +15,8 @@ if [ "$OS" = "Darwin" ]; then
 elif [ "$OS" = "Linux" ]; then
     printf "This is Linux\n\n"
     printf "Updating package lists and upgrading existing packages...\n"
-    sudo apt update
-    sudo apt upgrade -y
     printf "\nInstalling apt repositories\n"
-    xargs sudo apt install -y < packages/apt.txt
+    xargs sudo dnf install -y < dnf/packages.txt
 else
     printf "Unknown system: %s\n" "$OS"
 fi

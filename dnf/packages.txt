@@ -1,0 +1,10 @@
+vim-enhanced
+vim-X11
+zsh
+tmux
+stow
+xsel
+go
+kubernetes-client
+helm
+k9s
