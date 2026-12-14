@@ -1,6 +1,8 @@
 tap "homebrew/core"
 # Aquarium animation in ASCII art
 brew "asciiquarium"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
 # Convert text between DOS, UNIX, and Mac formats
 brew "dos2unix"
 # Like neofetch, but much faster because written mostly in C
@@ -87,6 +89,8 @@ brew "wget"
 brew "yq"
 # Web browser focusing on privacy
 cask "brave-browser"
+# UI to create reproducible developer environments based on a devcontainer.json
+cask "devpod"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 go "github.com/spf13/cobra-cli"
