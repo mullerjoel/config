@@ -7,29 +7,36 @@ disabled = true
 truncation_length = 0
 truncate_to_repo = false
 
+[git_branch]
+format = '[$symbol$branch(:$remote_branch)]($style) '
+
 [time]
 disabled = false
+format = '[$time]($style) '
 
 [cmd_duration]
 disabled = true
 
 [golang]
-symbol = ''
+disabled = true
 
 [java]
-symbol = ''
+disabled = true
 
 [lua]
-symbol = ''
+disabled = true
 
 [nodejs]
-symbol = ''
+disabled = true
+
+[docker_context]
+disabled = true
 
 [package]
-symbol = ''
+disabled = true
 
 [maven]
 disabled = true
 
 [python]
-symbol = ''
+disabled = true
