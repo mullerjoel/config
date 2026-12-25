@@ -16,7 +16,7 @@ elif [ "$OS" = "Linux" ]; then
     printf "This is Linux\n\n"
     printf "Updating package lists and upgrading existing packages...\n"
     printf "\nInstalling apt repositories\n"
-    xargs sudo dnf install -y < dnf/packages.txt
+    xargs sudo dnf install -y < "$HOME/config/dnf/packages.txt"
 else
     printf "Unknown system: %s\n" "$OS"
 fi
