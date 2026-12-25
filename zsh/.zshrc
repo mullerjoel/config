@@ -18,6 +18,7 @@ autoload -Uz compinit && compinit
 
 # Local user binaries
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 # Personal scripts
 export PATH="$HOME/config/bin:$PATH"
