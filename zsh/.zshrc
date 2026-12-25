@@ -34,6 +34,9 @@ has jenv && eval "$(jenv init -)"
 # sheldon plugin manager
 has sheldon && eval "$(sheldon source)"
 
+# kubectl auto completion
+has kubectl && source <(kubectl completion zsh)
+
 # go path
 export PATH="$PATH:$(go env GOPATH)/bin"
 
