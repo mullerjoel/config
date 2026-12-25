@@ -17,6 +17,8 @@ elif [ "$OS" = "Linux" ]; then
     printf "Updating package lists and upgrading existing packages...\n"
     printf "\nInstalling apt repositories\n"
     xargs sudo dnf install -y < "$HOME/config/dnf/packages.txt"
+    printf "change shell to zsh\n"
+    chsh -s $(which zsh)
 else
     printf "Unknown system: %s\n" "$OS"
 fi
