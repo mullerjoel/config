@@ -8,3 +8,4 @@ go
 kubernetes-client
 helm
 k9s
+sway
