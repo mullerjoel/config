@@ -139,6 +139,30 @@ fnm:
 for:
   - cmd: i in $(seq 1 10); do echo "$i"; done
 
+grep:
+  - cmd: "'cat' file.txt"
+    des: find and print lines containing a word
+  - cmd: "-i 'cat' file.txt"
+    des: search case-insensitively
+  - cmd: "-v 'cat' file.txt"
+    des: print lines that do not contain a word
+  - cmd: "-r 'cat' directory/"
+    des: search recursively through files in a directory
+  - cmd: "-n 'cat' file.txt"
+    des: print matching lines with line numbers
+  - cmd: "-c 'cat' file.txt"
+    des: count the number of matching lines
+  - cmd: "-E '^cat$' file.txt"
+    des: match lines containing exactly cat
+  - cmd: "-E 'ca.*t' file.txt"
+    des: . any character, * zero or more, + one or more, ? zero or one
+  - cmd: "-E '[a-zA-Z0-9]' file.txt"
+    des: match any lowercase letter, uppercase letter or digit
+  - cmd: "-E 'cat|dog' file.txt"
+    des: match cat OR dog (extended regex)
+  - cmd: "-E '(cat|dog)s' file.txt"
+    des: group alternatives using parentheses (extended regex)
+
 jenv:
   - cmd: doctor
     des: verify the jenv installation
@@ -239,6 +263,8 @@ sed:
     des: replace all occurrences in each line and print out
   - cmd: "-i 's/cat/dog/g' file.txt"
     des: replace straight in file
+  - cmd: "'s|cat|dog|' file.txt"
+    des: use an alternative delimiter
 
 ssh-copy-id:
   - cmd: -i ~/.ssh/key.pub -p 2222 root@localhost
@@ -265,6 +291,16 @@ tar:
 tail:
   - cmd: -n 20 file.txt
     des: show last 20 lines
+
+tr:
+  - cmd: "'a-z' 'A-Z' < file.txt"
+    des: convert lowercase to uppercase
+  - cmd: "'A-Z' 'a-z' < file.txt"
+    des: convert uppercase to lowercase
+  - cmd: "-d ' ' < file.txt"
+    des: delete all spaces
+  - cmd: "-s ' ' < file.txt"
+    des: replace multiple consecutive spaces with a single space
 
 tree:
   - cmd: -I '.git' -a --gitignore -L 2
@@ -325,6 +361,16 @@ whereis:
 which:
   - cmd: ls
     des: show path of executable
+
+wc:
+  - cmd: -l file.txt
+    des: count lines
+  - cmd: -w file.txt
+    des: count words
+  - cmd: -c file.txt
+    des: count bytes
+  - cmd: -m file.txt
+    des: count characters
 
 zip:
   - cmd: -r files.zip files
