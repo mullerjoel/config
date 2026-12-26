@@ -60,8 +60,8 @@ has pyenv && eval "$(pyenv virtualenv-init -)"
 export K9S_CONFIG_DIR="$HOME/.config/k9s"
 
 # Shell aliases
-is_linux && has xsel && alias copy='xsel --input --clipboard'
-is_linux && has xsel && alias paste='xsel --output --clipboard'
+is_linux && has wl-copy && alias copy='wl-copy'
+is_linux && has wl-paste && alias paste='wl-paste'
 is_mac && has pbcopy && alias copy='pbcopy'
 is_mac && has pbpaste && alias paste='pbpaste'
 alias l='ls -lha --color=auto'
