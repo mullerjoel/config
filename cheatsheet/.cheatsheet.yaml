@@ -351,6 +351,22 @@ uniq:
   - cmd: file.txt
     des: remove adjacent duplicate lines
 
+yq:
+  - cmd: "'.key.subkey' file.yaml"
+    des: read a value
+  - cmd: "'.list[0]' file.yaml"
+    des: read the first item of a list
+  - cmd: "'keys' file.yaml"
+    des: list top-level keys
+  - cmd: "-i '.key = \"value\"' file.yaml"
+    des: set a value and edit the file in place
+  - cmd: "-i 'del(.key)' file.yaml"
+    des: delete a key
+  - cmd: "-o=json '.' file.yaml"
+    des: convert YAML to JSON
+  - cmd: "-p=json -o=yaml '.' file.json"
+    des: convert JSON to YAML
+
 while:
   - cmd: true; do sleep 1; done
 
