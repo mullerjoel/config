@@ -207,6 +207,8 @@ mvn:
     des: remove old build output, start from a fresh state and also remove snapshots
   - cmd: spring-boot:run -Dspring-boot.run.profiles=dev
     des: run springboot with profile
+  - cmd: dependency:tree -Dincludes=<dependency>
+    des: find dependency in tree
 
 ollama:
   - cmd: serve
