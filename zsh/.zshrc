@@ -34,6 +34,7 @@ has jenv && eval "$(jenv init -)"
 
 # kubectl auto completion
 has kubectl && source <(kubectl completion zsh)
+export KUBE_EDITOR="vim"
 
 # go path
 export PATH="$PATH:$(go env GOPATH)/bin"
@@ -63,11 +64,6 @@ is_mac && has pbcopy && alias copy='pbcopy'
 is_mac && has pbpaste && alias paste='pbpaste'
 alias l='ls -lha --color=auto'
 alias k='kubectl'
-
-dir() {
-  local d=$(fzf < ~/.directories.txt)
-  [[ -n "$d" ]] && cd ${~d}
-}
 
 ch() {
     local file="$HOME/.cheatsheet.yaml"
