@@ -1,7 +1,0 @@
-shell = "zsh"
-
-[plugins.git-open]
-github = "paulirish/git-open"
-
-[plugins.zsh-syntax-highlighting]
-github = "zsh-users/zsh-syntax-highlighting"

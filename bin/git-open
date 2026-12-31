@@ -1,0 +1,12 @@
+#!/bin/sh
+branch=$(git symbolic-ref --short HEAD) || exit 1
+
+# git@github.com:user/repo.git  ->  github.com/user/repo
+path=$(git ls-remote --get-url | sed \
+  -e 's#^ssh://##' \
+  -e 's#^https://##' \
+  -e 's#^git@##' \
+  -e 's#:#/#' \
+  -e 's#\.git$##')
+
+git web--browse "https://$path/tree/$branch"

@@ -27,7 +27,7 @@ printf "\nLinking Dotfiles\n"
 
 STOW_DIR="$HOME/config"
 TARGET_DIR="$HOME"
-PACKAGES="aerospace cheatsheet ghostty git k9s nvim sheldon starship sway tmux vim zsh"
+PACKAGES="aerospace cheatsheet ghostty git k9s nvim starship sway tmux vim zsh"
 
 for package in $PACKAGES; do
     stow -v -d "$HOME/config" -t "$HOME" "$package"

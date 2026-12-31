@@ -32,9 +32,6 @@ has brew && eval "$(brew shellenv zsh)"
 export PATH="$HOME/.jenv/bin:$PATH"
 has jenv && eval "$(jenv init -)"
 
-# sheldon plugin manager
-has sheldon && eval "$(sheldon source)"
-
 # kubectl auto completion
 has kubectl && source <(kubectl completion zsh)
 
