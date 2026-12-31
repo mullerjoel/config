@@ -21,6 +21,8 @@ kubectl:
     des: open a shell inside a running pod
   - cmd: run curl --rm -it --image=curlimages/curl -- sh
     des: start a temporary curl pod with a shell
+  - cmd: config set-context --current --cluster=<cluster> --namespace=<namespace>
+    des: set the context to cluter and or namespace
 
 brew:
   - cmd: --prefix
